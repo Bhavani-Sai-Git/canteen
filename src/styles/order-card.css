@@ -1,0 +1,172 @@
+.order-card {
+  width: min(440px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--ink);
+  scrollbar-width: none;
+}
+
+.order-card::backdrop { background: rgb(28 16 10 / 72%); backdrop-filter: blur(6px); }
+body:has(.order-card[open]) { overflow: hidden; }
+.order-card__ticket { overflow: hidden; border-radius: 30px; background: var(--surface); box-shadow: 0 40px 90px -20px rgb(0 0 0 / 60%); }
+
+.card-header {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 32px 24px 34px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(70% 80% at 50% 0%, rgb(247 165 49 / 55%), transparent 70%),
+    linear-gradient(160deg, #f06a3a, var(--brand) 40%, var(--brand-deep));
+  color: #fff;
+  text-align: center;
+}
+
+.card-header__store { margin-top: 14px; color: #ffe1cc; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.card-header h2 { margin-top: 4px; font-size: clamp(1.9rem, 7vw, 2.4rem); font-weight: 800; }
+.card-header__sub { margin-top: 6px; color: #ffe9dc; font-size: .92rem; }
+.card-header :focus-visible { outline-color: #fff; }
+
+.card-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+  transition: background-color 200ms, transform 300ms var(--ease-spring);
+}
+
+.card-close:hover { background: rgb(255 255 255 / 30%); transform: rotate(90deg); }
+
+.card-check { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #fff; box-shadow: 0 14px 30px -10px rgb(0 0 0 / 40%); }
+.card-check svg { fill: none; stroke: var(--veg); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.card-check circle { stroke: #d5f0df; stroke-width: 3; }
+.card-check--animate { animation: pop 600ms var(--ease-spring) 120ms both; }
+.card-check--animate circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw 600ms var(--ease-out) 300ms forwards; }
+.card-check--animate path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 450ms var(--ease-out) 650ms forwards; }
+
+.burst { position: absolute; z-index: -1; top: 70px; left: 50%; }
+
+.burst span {
+  --angle: calc(var(--i) * 16.36deg);
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  border-radius: 3px;
+  background: #fff;
+  opacity: 0;
+  animation: confetti 1100ms var(--ease-out) calc(250ms + var(--i) * 12ms) both;
+}
+
+.burst span:nth-child(3n) { background: var(--saffron); }
+.burst span:nth-child(3n + 1) { width: 8px; height: 8px; border-radius: 50%; background: #ffe1cc; }
+.burst span:nth-child(4n) { background: #7ee2a8; }
+
+.card-notch {
+  position: relative;
+  height: 0;
+  margin-inline: 20px;
+  border-top: 2px dashed var(--line);
+}
+
+.card-body { padding: 22px 22px 24px; }
+
+.card-reference {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff7f1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.card-reference > span { color: var(--brand-deep); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.card-reference strong { font: 800 clamp(1.05rem, 5vw, 1.35rem)/1.2 ui-monospace, Consolas, monospace; letter-spacing: .02em; }
+.barcode { display: flex; align-items: stretch; gap: 2px; height: 34px; margin-top: 6px; }
+.barcode span { width: calc(var(--w) * 1.5px); border-radius: 1px; background: var(--espresso); }
+
+.card-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-block: 16px; font-size: .9rem; overflow-wrap: anywhere; }
+.card-meta dt { color: var(--muted); font-size: .76rem; font-weight: 600; }
+.card-meta dd { font-weight: 800; }
+
+.card-list-header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.order-lines { padding-top: 6px; }
+
+.order-lines li, .order-total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.order-lines li { padding-block: 5px; font-size: .95rem; font-weight: 600; }
+.order-lines strong { color: var(--brand-deep); font-variant-numeric: tabular-nums; }
+.order-total { margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 800; }
+.order-total strong { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.price-note { margin-top: 8px; color: var(--muted); font-size: .85rem; }
+
+.card-instructions {
+  display: flex;
+  gap: 10px;
+  margin-block: 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fbf4ee;
+  color: var(--ink-2);
+  font-size: .86rem;
+  line-height: 1.4;
+}
+
+.card-instructions .icon { margin-top: 1px; color: var(--brand); }
+
+.order-card[open] { animation: card-in 520ms var(--ease-spring); }
+.order-card[open]::backdrop { animation: backdrop-in 300ms ease-out; }
+.order-card[open].order-card--closing { animation: card-out 200ms ease-in both; }
+.order-card[open].order-card--closing::backdrop { animation: backdrop-in 200ms ease-in reverse both; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(40px) scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes card-out {
+  to { opacity: 0; transform: translateY(20px) scale(.95); }
+}
+
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@keyframes confetti {
+  0% { opacity: 1; transform: rotate(var(--angle)) translateY(0) scale(.4); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateY(-150px) rotate(220deg) scale(1); }
+}

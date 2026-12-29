@@ -1,106 +1,18 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f4eb">
-  <title>Office Canteen</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
-</head>
-<body>
-  <header id="top" class="site-header">
-    <div class="wrap masthead">
-      <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true"><span class="bowl-icon"></span></span>
-        <span data-store-name>Office Canteen</span>
-      </a>
-      <a href="#order" class="header-link">Your order <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Fresh from<br>the <em>wok.</em></h1>
-        <p>Pick your dishes, then show your order card to the store manager.</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="placemat"></div>
-        <div class="chopsticks"></div>
-        <div class="wok">
-          <div class="noodles">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            <span class="garnish"></span>
-          </div>
-        </div>
-        <div class="chilli"></div>
-      </div>
-    </section>
-
-    <div class="ordering">
-      <section aria-labelledby="menu-title">
-        <div class="menu-heading">
-          <h2 id="menu-title">The menu</h2>
-          <nav id="category-links" aria-label="Menu categories" class="category-links"></nav>
-        </div>
-        <div id="menu" class="menu"></div>
-        <noscript>Enable JavaScript to select dishes and create an order card.</noscript>
-      </section>
-
-      <section id="order" class="basket" aria-labelledby="order-title" tabindex="-1">
-        <div class="basket-heading">
-          <h2 id="order-title">Your order</h2>
-          <span id="count" class="count">0 items</span>
-        </div>
-        <p id="empty" class="empty">Add a dish to start your order.</p>
-        <ul id="selection" class="order-list" role="list" hidden></ul>
-        <div id="summary-total" class="order-total" hidden><span>Total</span><strong></strong></div>
-
-        <form id="order-form" novalidate>
-          <label for="name">Your name</label>
-          <input id="name" name="customer-name" type="text" maxlength="60" placeholder="Enter your name" autocomplete="name" required>
-          <p id="error" class="error" role="alert"></p>
-          <button class="primary" type="submit">Create order card <span aria-hidden="true">→</span></button>
-        </form>
-      </section>
-    </div>
-    <a href="#order" id="review" class="review" hidden>
-      <span id="review-count"></span>
-      <span>Review order <span aria-hidden="true">↓</span></span>
-    </a>
-    <p id="quantity-status" class="visually-hidden" role="status"></p>
-  </main>
-
-  <dialog id="receipt" aria-labelledby="receipt-title">
-    <article class="receipt">
-      <header class="receipt-header">
-        <div>
-          <p data-store-name>Office Canteen</p>
-          <h2 id="receipt-title">Order card</h2>
-        </div>
-        <form method="dialog">
-          <button class="close" type="submit" aria-label="Close order card" autofocus>×</button>
-        </form>
-      </header>
-      <div class="receipt-body">
-        <div class="reference">
-          <span>Reference ID</span>
-          <strong id="order-id"></strong>
-        </div>
-        <dl class="receipt-meta">
-          <div><dt>Customer</dt><dd id="receipt-name"></dd></div>
-          <div><dt>Created</dt><dd><time id="receipt-time"></time></dd></div>
-        </dl>
-        <div class="receipt-list-heading" aria-hidden="true"><span>Item</span><span>Qty</span></div>
-        <ul id="receipt-items" class="order-list receipt-list" role="list" aria-label="Selected items"></ul>
-        <div id="receipt-total" class="order-total" hidden><span>Total</span><strong></strong></div>
-        <div class="receipt-instruction">
-          <strong>Show this card to the store manager.</strong>
-          <p>This card is not sent automatically.</p>
-        </div>
-      </div>
-    </article>
-  </dialog>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff7ef" />
+    <meta name="description" content="Choose your fried rice and noodles and make an order card for the office canteen." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap" />
+    <title>Office Canteen | Menu</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Enable JavaScript to select dishes and create an order card.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
